@@ -9,11 +9,11 @@ Self-contained code, data of **every RUL figure and data table** in the manuscri
 |---|---|---|
 | 1 | `add_logbayes.py`   | adds the Log-Bayes baseline to the Task 2/3 per-cycle CSVs |
 | 2 | `add_baselines.py`  | adds Wiener + Weibull baselines; prints the check that SPI+CBU has the lowest MAE in every case |
-| 3 | `make_main.py`      | main **Fig. 7B, 7C** |
-| 4 | `make_SI_RUL.py`    | **Supplementary Figs 54, 70** |
-| 5 | `make_SI.py`        | **Supplementary Figs 55-68** (averaged GM ablation, GM panels, tracking, projection, strict-vs-soft) |
-| 6 | `make_error_figs.py`| **absolute-error vs observed-fraction**, averaged (**Fig. 7D / Supplementary Fig. 63**) |
-| 7 | `calib_per_task.py` | **calibration** reliability, averaged across tasks (raw vs conformal, +/-1 STD): **Supplementary Fig. 69** |
+| 3 | `make_main.py`      | main **Fig. 7C, 7B** (files `Fig7B`, `Fig7C`) |
+| 4 | `make_SI_RUL.py`    | **Supplementary Figs 59, 65** (files `SupplementaryFig54`, `70`) |
+| 5 | `make_SI.py`        | **Supplementary Figs 57, 58, 60-64, 67-72** (averaged GM ablation, GM panels, RUL to 80%, tracking, projection, strict-vs-soft) |
+| 6 | `make_error_figs.py`| **absolute-error vs observed-fraction**, averaged (**Fig. 7D / Supplementary Fig. 66**) |
+| 7 | `calib_per_task.py` | **calibration** reliability, averaged across tasks (raw vs conformal, +/-1 STD): **Supplementary Fig. 73** (file `SupplementaryFig69`) |
 | 8 | `export_new_data.py`| `method_comparison_mae.csv`, error-vs-fraction CSVs |
 | 9 | `export_metrics.py` | `per_panel_metrics.csv`, `per_task_metrics_summary.csv` (RMSE & MAE) |
 | 10 | `export_source_data.py` | one tidy `SourceData_<FigID>.csv` per figure (Nature source-data requirement) |
@@ -38,31 +38,31 @@ outputs/
 └── figs/, *coverage*.csv, gm_effect_*.csv, calibration.csv   precomputed result inputs
 ```
 
-The output file names match the manuscript display items directly:
+The output files keep the numbering used when the code was written. The table below gives the matching display item in the current manuscript:
 
 | File | Manuscript item |
 |---|---|
-| `fig_main/Fig7B` | Fig. 7B - short-term RUL validation against the baselines |
-| `fig_main/Fig7C` | Fig. 7C - capacity/activity forward projection |
+| `fig_main/Fig7B` | Fig. 7C - short-term RUL validation against the baselines |
+| `fig_main/Fig7C` | Fig. 7B - capacity/activity forward projection |
 | `fig_main/Fig7D` | Fig. 7D - absolute RUL error vs observed fraction (averaged) |
 | `fig_main/Fig7E` | Fig. 7E - value of 1 kg of recovered N at SKKU central prices |
 | `fig_main/Fig7F` | Fig. 7F - annual operating margin, SKKU and University of Delhi (Monte Carlo, 20,000 draws) |
 | `fig_main/Fig7G` | Fig. 7G - operating margin vs (NH4)2SO4 selling price and electricity price |
-| `fig_SI/SupplementaryFig54` | RUL on the 56 screening trajectories |
-| `fig_SI/SupplementaryFig55` | GM ablation, averaged across tasks |
-| `fig_SI/SupplementaryFig56` | RUL prediction to the 80% threshold (reaching set) |
-| `fig_SI/SupplementaryFig57` | Capacity tracking to the 80% threshold (reaching set) |
-| `fig_SI/SupplementaryFig58`, `59` | Forward projection to 80%, KCoHCF and PePurease (linear axis) |
-| `fig_SI/SupplementaryFig60` | Capacity tracking across the 56 screening trajectories |
-| `fig_SI/SupplementaryFig61`, `62` | Triplicate tracking, KCoHCF and PePurease |
-| `fig_SI/SupplementaryFig63` | Absolute RUL error vs observed fraction (averaged; copy of Fig. 7D) |
-| `fig_SI/SupplementaryFig64`, `65` | Per-trajectory GM effect, screening set and trajectories reaching 80% |
-| `fig_SI/SupplementaryFig66`, `67` | Per-replicate GM effect, KCoHCF and PePurease |
-| `fig_SI/SupplementaryFig68` | Soft (triggered) vs strict GM |
-| `fig_SI/SupplementaryFig69` | Conformal calibration reliability, averaged across tasks |
-| `fig_SI/SupplementaryFig70` | Triplicate deployed-material RUL |
+| `fig_SI/SupplementaryFig54` | Supplementary Fig. 59 - RUL on the 56 screening trajectories |
+| `fig_SI/SupplementaryFig55` | Supplementary Fig. 67 - GM ablation, averaged across tasks |
+| `fig_SI/SupplementaryFig56` | Supplementary Fig. 60 - RUL prediction to the 80% threshold (reaching set) |
+| `fig_SI/SupplementaryFig57` | Supplementary Fig. 61 - capacity tracking to the 80% threshold (reaching set) |
+| `fig_SI/SupplementaryFig58`, `59` | Supplementary Figs 57, 58 - forward projection to 80%, KCoHCF and PePurease (linear axis) |
+| `fig_SI/SupplementaryFig60` | Supplementary Fig. 62 - capacity tracking across the 56 screening trajectories |
+| `fig_SI/SupplementaryFig61`, `62` | Supplementary Figs 63, 64 - triplicate tracking, KCoHCF and PePurease |
+| `fig_SI/SupplementaryFig63` | Supplementary Fig. 66 - absolute RUL error vs observed fraction (averaged; copy of Fig. 7D) |
+| `fig_SI/SupplementaryFig64`, `65` | Supplementary Figs 68, 69 - per-trajectory GM effect, screening set and trajectories reaching 80% |
+| `fig_SI/SupplementaryFig66`, `67` | Supplementary Figs 70, 71 - per-replicate GM effect, KCoHCF and PePurease |
+| `fig_SI/SupplementaryFig68` | Supplementary Fig. 72 - soft (triggered) vs strict GM |
+| `fig_SI/SupplementaryFig69` | Supplementary Fig. 73 - conformal calibration reliability, averaged across tasks |
+| `fig_SI/SupplementaryFig70` | Supplementary Fig. 65 - triplicate deployed-material RUL |
 
-Source-data CSVs in `source_data/` carry the matching `SourceData_<item>.csv` name for every figure above.
+Source-data CSVs in `source_data/` carry the matching `SourceData_<file name>.csv` name for every file above.
 
 ## Files
 
@@ -93,6 +93,10 @@ Source-data CSVs in `source_data/` carry the matching `SourceData_<item>.csv` na
 - Forward projection to 80%: KCoHCF electrode ~1.7-2.0 x 10^5 cycles (conservative floor ~7 x 10^3); PePurease beads ~1.3-2.3 x 10^3 cycles.
 - SPI+CBU has the lowest RUL MAE in every task and case (printed by `add_baselines.py`; tabulated in `outputs/method_comparison_mae.csv`).
 - Techno-economics (20,000 Monte Carlo draws): every draw gives a positive operating margin; median 71,400 USD per year at SKKU and 711,300 USD per year at the University of Delhi. The (NH4)2SO4 selling price explains 99.3% of the variance.
+
+## Terms of use
+
+The code and data in this repository are openly accessible: anyone can view and download them. All rights are reserved (see `LICENSE`). Any use, modification or redistribution for your own purposes requires prior permission from the authors; please write to the contact address below.
 
 ## Citation
 
